@@ -1,5 +1,5 @@
-const javascript = require('gell-domain/binding/javascript');
-const session = require('gell-session/domain/session');
+import * as javascript from 'gell-domain/binding/javascript';
+import session from 'gell-session/domain/session.js';
 
 const TYPE = "WEB#USER";
 
@@ -33,8 +33,6 @@ const model = {
 	}
 }
 
-module.exports = {
-	TYPE,
-	model,
-	materialize: user$ => javascript.materialize(user$, model)
-}
+export { TYPE, model };
+
+export const materialize = user$ => javascript.materialize(user$, model);

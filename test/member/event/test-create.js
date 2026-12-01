@@ -1,10 +1,10 @@
-const assert = require('assert');
+import assert from 'assert';
 
-const tenant = require('gell-namespace/domain/tenant');
+import tenant from 'gell-namespace/domain/tenant.js';
 
-const create = require('../../../member/event/create');
+import * as create from '../../../member/event/create.js';
 
-const { MEMBER_TYPE, memberFixture } = require('../fixture');
+import { MEMBER_TYPE, memberFixture } from '../fixture.js';
 
 describe('web.member.create', function() {
 	memberFixture();

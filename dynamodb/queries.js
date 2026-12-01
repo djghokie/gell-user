@@ -1,7 +1,7 @@
-const role = require('../domain/role');
-const user = require('../domain/user');
+import * as role from '../domain/role.js';
+import * as user from '../domain/user.js';
 
-exports['roles.user'] = {
+const rolesUser = {
     name: 'roles.user',
 	description: "returns enabled roles for user",
     parameters: {
@@ -32,7 +32,7 @@ exports['roles.user'] = {
  * WIP: might not scale well for large number of users
  *  - could create "user" LS index (type, userId)
  */
-exports['web.user.userId'] = {
+const webUserUserId = {
     name: 'web.user.userId',
     description: 'query for the USER by userId',
     parameters: {
@@ -65,7 +65,7 @@ exports['web.user.userId'] = {
 /**
  * NOTE: MEMBER types are namespaced by the APPLICATION; parentId is the TENANT's id
  */
-exports['web.member.userId'] = {
+const webMemberUserId = {
     name: 'web.member.userId',
     description: 'query for the MEMBER of a TENANT by userId',
     parameters: {
@@ -95,7 +95,7 @@ exports['web.member.userId'] = {
 /**
  * WIP: scans every MEMBER of the APPLICATION (filtered by userId); could use a (type, userId) index
  */
-exports['web.members.userId'] = {
+const webMembersUserId = {
     name: 'web.members.userId',
     description: 'query for the MEMBERs (one per TENANT) of a USER by userId',
     parameters: {
@@ -120,3 +120,10 @@ exports['web.members.userId'] = {
         }
     })
 }
+
+export {
+    rolesUser as 'roles.user',
+    webUserUserId as 'web.user.userId',
+    webMemberUserId as 'web.member.userId',
+    webMembersUserId as 'web.members.userId'
+};

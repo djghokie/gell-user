@@ -1,9 +1,9 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const guest = require('../domain/guest');
+import * as guest from '../domain/guest.js';
 
-exports.__metadata = {
+export const __metadata = {
 	name: 'guest.initiate',
 	description: 'initiates a new guest USER session',
 	triggers: {
@@ -13,7 +13,7 @@ exports.__metadata = {
 	}
 }
 
-exports.effect = async function({ params={}, context={}, deps }) {
+export async function effect({ params={}, context={}, deps }) {
 	const { logger } = deps.resolve('logger');
 
 	logger.info('executing effect (name="guest.initiate")');

@@ -1,13 +1,13 @@
-const assert = require('assert');
+import assert from 'assert';
 
-const { default: State } = require('gell-state');
+import State from 'gell-state';
 
-const application = require('gell-namespace/domain/application');
+import application from 'gell-namespace/domain/application.js';
 
-const add = require('../../../member/event/add');
-const memberships = require('../../../member/snapshot/memberships');
+import * as add from '../../../member/event/add.js';
+import * as memberships from '../../../member/snapshot/memberships.js';
 
-const { APPLICATION_ID, MEMBER_TYPE, memberFixture } = require('../fixture');
+import { APPLICATION_ID, MEMBER_TYPE, memberFixture } from '../fixture.js';
 
 describe('web.member.add', function() {
 	memberFixture();

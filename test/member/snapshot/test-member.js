@@ -1,10 +1,10 @@
-const assert = require('assert');
+import assert from 'assert';
 
-const application = require('gell-namespace/domain/application');
+import application from 'gell-namespace/domain/application.js';
 
-const lookup = require('../../../member/snapshot/member');
+import * as lookup from '../../../member/snapshot/member.js';
 
-const { APPLICATION_ID, MEMBER_TYPE, memberFixture } = require('../fixture');
+import { APPLICATION_ID, MEMBER_TYPE, memberFixture } from '../fixture.js';
 
 describe('web.member.lookup', function() {
 	memberFixture();

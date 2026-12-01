@@ -1,8 +1,8 @@
-const assert = require('assert');
+import assert from 'assert';
 
-const update = require('../../../member/event/update');
+import * as update from '../../../member/event/update.js';
 
-const { memberFixture } = require('../fixture');
+import { memberFixture } from '../fixture.js';
 
 describe('web.member.update', function() {
 	memberFixture();

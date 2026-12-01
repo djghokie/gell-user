@@ -1,6 +1,6 @@
-const tenant = require('gell-namespace/domain/tenant');
+import tenant from 'gell-namespace/domain/tenant.js';
 
-const create = require('../../member/event/create');
+import * as create from '../../member/event/create.js';
 
 const APPLICATION_ID = 'UNITTEST:ADMIN';
 const MEMBER_TYPE = `${APPLICATION_ID}::WEB#MEMBER`;
@@ -36,7 +36,7 @@ function memberFixture() {
 	})
 }
 
-module.exports = {
+export {
 	APPLICATION_ID,
 	MEMBER_TYPE,
 	memberFixture

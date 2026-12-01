@@ -1,6 +1,6 @@
-const { createUpdate } = require('gell-session/util/event');
+import { createUpdate } from 'gell-session/util/event.js';
 
-const member = require('../../domain/member');
+import * as member from '../../domain/member.js';
 
 const __metadata = {
     name: 'web.member.update',
@@ -17,4 +17,6 @@ const __metadata = {
     }
 }
 
-module.exports = createUpdate(__metadata, member);
+export const { effect, action } = createUpdate(__metadata, member);
+
+export { __metadata };

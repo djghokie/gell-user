@@ -1,13 +1,13 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const lookup = require('gell-session/snapshot/lookup');
+import lookup from 'gell-session/snapshot/lookup.js';
 
-const user = require('../domain/user');
+import * as user from '../domain/user.js';
 
 const ROLES = ['operations', 'node-admin'];
 
-exports.__metadata = {
+export const __metadata = {
 	name: 'user',
 	description: 'returns USER detail, including roles and active sessions',
 	triggers: {
@@ -62,7 +62,7 @@ function authorize(caller, id) {
 	throw Object.assign(new Error(`unauthorized (role=${primaryRole})`), { status: 403 });
 }
 
-exports.effect = async function({ params={}, deps }) {
+export async function effect({ params={}, deps }) {
 	const { logger } = deps.resolve('logger');
 
 	logger.info('executing effect (name="user")');
@@ -70,7 +70,7 @@ exports.effect = async function({ params={}, deps }) {
 	return doLookup(params.id, deps);
 }
 
-exports.api = async function({ caller, params={}, deps }) {
+export async function api({ caller, params={}, deps }) {
 	const { logger } = deps.resolve('logger');
 
 	logger.info('executing api (name="user")');

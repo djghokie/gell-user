@@ -1,8 +1,8 @@
-const assert = require('assert');
+import assert from 'assert';
 
-const { default: State } = require('gell-state');
+import State from 'gell-state';
 
-const invite = require('../../event/invite');
+import * as invite from '../../event/invite.js';
 
 describe('invite user', function() {
 	let org_;

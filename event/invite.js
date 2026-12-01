@@ -1,9 +1,9 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const user = require('../domain/user');
+import * as user from '../domain/user.js';
 
-exports.__metadata = {
+export const __metadata = {
 	name: 'user.invite',
 	description: 'seeds an INVITED user within an org',
 	triggers: {
@@ -50,7 +50,7 @@ async function doInvite(externalId, roles, additionalAttributes={}, org_, deps) 
 	return user_;
 }
 
-exports.seed = async function({ params={}, context={}, deps }) {
+export async function seed({ params={}, context={}, deps }) {
 	const { logger } = deps.resolve('logger');
 
 	logger.info('executing seed (name="user.invite")');

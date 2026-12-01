@@ -1,11 +1,11 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const { default: State } = require('gell-state');
+import State from 'gell-state';
 
-const members = require('../../../member/snapshot/members');
+import * as members from '../../../member/snapshot/members.js';
 
-const { memberFixture } = require('../fixture');
+import { memberFixture } from '../fixture.js';
 
 function caller(attributes) {
 	const caller_ = new State();

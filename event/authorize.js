@@ -1,7 +1,7 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-exports.__metadata = {
+export const __metadata = {
 	name: 'browser.authorize',
 	description: 'authorizes a BROWSER session by associating an application USER',
 	triggers: {
@@ -31,7 +31,7 @@ async function doAuthorize(userId, browser_, deps) {
 	return user_;
 }
 
-exports.effect = async function({ params={}, context={}, deps }) {
+export async function effect({ params={}, context={}, deps }) {
 	const { logger } = deps.resolve('logger');
 
 	logger.info('executing effect (name="browser.authorize")');

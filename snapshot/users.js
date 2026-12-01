@@ -1,12 +1,12 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const user = require('../domain/user');
+import * as user from '../domain/user.js';
 
-const application = require('gell-namespace/domain/application');
-const namespace = require('gell-namespace/snapshot/namespace');
+import application from 'gell-namespace/domain/application.js';
+import namespace from 'gell-namespace/snapshot/namespace.js';
 
-exports.__metadata = {
+export const __metadata = {
     name: 'web.users',
     description: 'returns all USERs associated with an application',
     triggers: {
@@ -49,7 +49,7 @@ async function doFetch(application_, deps) {
     return store.drain('session.children', { type: userType, parentId });
 }
 
-exports.effect = async function({ params={}, context={}, deps }) {
+export async function effect({ params={}, context={}, deps }) {
     const { logger } = deps.resolve('logger');
 
     logger.info('executing effect (name="web.users")');
@@ -60,7 +60,7 @@ exports.effect = async function({ params={}, context={}, deps }) {
     return doFetch(application_, deps);
 }
 
-exports.api = async function({ caller, params={}, deps }) {
+export async function api({ caller, params={}, deps }) {
     const { logger, store } = deps.resolve('logger', 'store');
 
     logger.info('executing api (name="web.users")');

@@ -1,14 +1,14 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const activate = require('gell-session/event/activate');
+import activate from 'gell-session/event/activate.js';
 
-const user = require('../domain/user');
+import * as user from '../domain/user.js';
 
-const applicationLookup = require('gell-namespace/snapshot/namespace');
-const application = require('gell-namespace/domain/application');
+import applicationLookup from 'gell-namespace/snapshot/namespace.js';
+import application from 'gell-namespace/domain/application.js';
 
-const userLookup = require('../snapshot/lookup');
+import * as userLookup from '../snapshot/lookup.js';
 
 /**
  * WIP: re-implementation of user create action
@@ -17,7 +17,7 @@ const userLookup = require('../snapshot/lookup');
  * NOTE: a USER is the identity in an APPLICATION (parentId), with its type namespaced by the APPLICATION
  *  - roles are not held by the USER; a USER's role in a TENANT is its MEMBER (web.member.create)
  */
-exports.__metadata = {
+export const __metadata = {
     name: 'web.user.create',
     description: 'creates a new USER',
     triggers: {
@@ -137,7 +137,7 @@ async function doCreate(email, application, $txn, deps) {
     return user_;
 }
 
-exports.effect = async function({ params={}, context={}, deps }) {
+export async function effect({ params={}, context={}, deps }) {
     const { logger } = deps.resolve('logger');
 
     logger.info('executing effect (name="web.user.create")');
@@ -151,7 +151,7 @@ exports.effect = async function({ params={}, context={}, deps }) {
 /**
  * WIP: should this guard against creating user's outside of ecosystem?
  */
-exports.action = async function({ params={}, context={}, caller, deps }) {
+export async function action({ params={}, context={}, caller, deps }) {
     const { logger } = deps.resolve('logger');
 
     logger.info('executing action (name="web.user.create")');

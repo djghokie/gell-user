@@ -1,9 +1,9 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const member = require('../../domain/member');
+import * as member from '../../domain/member.js';
 
-exports.__metadata = {
+export const __metadata = {
     name: 'web.members',
     description: 'returns the active MEMBERs of a TENANT',
     triggers: {
@@ -30,7 +30,7 @@ async function fetchMembers(tenantId, application, deps) {
     return store.drain('session.children.active', { type, parentId: tenantId });
 }
 
-exports.effect = async function({ params={}, context={}, deps }) {
+export async function effect({ params={}, context={}, deps }) {
     const { logger } = deps.resolve('logger');
 
     logger.info('executing effect (name="web.members")');
@@ -44,7 +44,7 @@ exports.effect = async function({ params={}, context={}, deps }) {
 /**
  * NOTE: api returns the MEMBERs of the caller's (session) TENANT only
  */
-exports.api = async function({ caller, deps }) {
+export async function api({ caller, deps }) {
     const { logger } = deps.resolve('logger');
 
     logger.info('executing api (name="web.members")');

@@ -1,9 +1,9 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const memberships = require('../../../member/snapshot/memberships');
+import * as memberships from '../../../member/snapshot/memberships.js';
 
-const { memberFixture } = require('../fixture');
+import { memberFixture } from '../fixture.js';
 
 describe('web.memberships', function() {
 	memberFixture();

@@ -1,12 +1,12 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const lookup = require('gell-session/snapshot/lookup');
-const update = require('gell-session/event/update');
+import lookup from 'gell-session/snapshot/lookup.js';
+import update from 'gell-session/event/update.js';
 
-const user = require('../domain/user');
+import * as user from '../domain/user.js';
 
-exports.__metadata = {
+export const __metadata = {
 	name: 'user.update',
 	description: 'updates a single USER attribute',
 	triggers: {
@@ -50,7 +50,7 @@ async function doUpdate(id, attribute, value, $txn, deps) {
 	});
 }
 
-exports.action = async function({ params={}, context={}, deps }) {
+export async function action({ params={}, context={}, deps }) {
 	const { logger } = deps.resolve('logger');
 
 	logger.info('executing action (name="user.update")');

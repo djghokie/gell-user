@@ -1,21 +1,21 @@
-const { default: DependencyContainer } = require('gell-dependency/container');
-const { compile } = require('gell-domain/type/compiler');
-const Store = require('gell-aws-dynamodb/mock/store');
-const { Types } = require('gell-registry/types');
+import DependencyContainer from 'gell-dependency/container';
+import { compile } from 'gell-domain/type/compiler';
+import Store from 'gell-aws-dynamodb/mock/store.js';
+import { Types } from 'gell-registry/types';
 
-const application = require('gell-namespace/domain/application');
-const tenant = require('gell-namespace/domain/tenant');
+import application from 'gell-namespace/domain/application.js';
+import tenant from 'gell-namespace/domain/tenant.js';
 
-const user = require('../domain/user');
-const member = require('../domain/member');
+import * as user from '../domain/user.js';
+import * as member from '../domain/member.js';
 
-const operations = require('gell-session/dynamodb/operations');
-const sessionQueries = require('gell-session/dynamodb/queries');
-const userQueries = require('../dynamodb/queries');
+import operations from 'gell-session/dynamodb/operations.js';
+import sessionQueries from 'gell-session/dynamodb/queries.js';
+import * as userQueries from '../dynamodb/queries.js';
 
-exports.mochaGlobalSetup = z => {}
+export const mochaGlobalSetup = z => {}
 
-exports.mochaGlobalTeardown = z => {}
+export const mochaGlobalTeardown = z => {}
 
 function beforeAll() {
 	const logger = { info() {}, debug() {}, warn() {}, error() {} };
@@ -54,7 +54,7 @@ function setupContext() {
 	this.deps.define('store', store);
 }
 
-exports.mochaHooks = {
+export const mochaHooks = {
 	beforeAll: [beforeAll],
 	beforeEach: [setupContext]
 }

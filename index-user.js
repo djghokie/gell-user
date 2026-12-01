@@ -1,10 +1,10 @@
-const assert = require('assert');
+import assert from 'assert';
 
-const { default: State } = require('gell-state');
+import State from 'gell-state';
 
-const user = require('./snapshot/user');
+import * as user from './snapshot/user.js';
 
-module.exports = function* userIndex(deps) {
+export default function* userIndex(deps) {
 	async function lookupUser(userId) {
 		return user.effect({
 			params: {

@@ -1,9 +1,9 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const role = require('../domain/role');
+import * as role from '../domain/role.js';
 
-exports.__metadata = {
+export const __metadata = {
 	name: 'role.assign',
 	description: 'assigns a role to a user',
 	triggers: {
@@ -36,7 +36,7 @@ async function doAssign(userId, roleId, $txn, deps) {
 	return role_;
 }
 
-exports.action = async function({ params={}, context={}, deps }) {
+export async function action({ params={}, context={}, deps }) {
 	const { logger } = deps.resolve('logger');
 
 	logger.info('executing action (name="role.assign")');

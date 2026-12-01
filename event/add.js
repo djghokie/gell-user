@@ -1,11 +1,11 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const activate = require('gell-session/event/activate');
+import activate from 'gell-session/event/activate.js';
 
-const user = require('../domain/user');
+import * as user from '../domain/user.js';
 
-exports.__metadata = {
+export const __metadata = {
 	name: 'user.add',
 	description: 'adds an active USER',
 	triggers: {
@@ -30,7 +30,7 @@ async function doAdd($txn, deps) {
 	return user_;
 }
 
-exports.action = async function({ params={}, context={}, deps }) {
+export async function action({ params={}, context={}, deps }) {
 	const { logger } = deps.resolve('logger');
 
 	logger.info('executing action (name="user.add")');

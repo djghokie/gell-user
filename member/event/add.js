@@ -1,20 +1,20 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const application = require('gell-namespace/domain/application');
-const tenant = require('gell-namespace/domain/tenant');
-const namespace = require('gell-namespace/snapshot/namespace');
+import application from 'gell-namespace/domain/application.js';
+import tenant from 'gell-namespace/domain/tenant.js';
+import namespace from 'gell-namespace/snapshot/namespace.js';
 
-const userCreate = require('../../event/create');
-const userLookup = require('../../snapshot/lookup');
+import * as userCreate from '../../event/create.js';
+import * as userLookup from '../../snapshot/lookup.js';
 
-const memberCreate = require('./create');
+import * as memberCreate from './create.js';
 
 /**
  * NOTE: the TENANT is the caller's (session) TENANT and the APPLICATION is the request's APPLICATION namespace (set by
  * the API middleware), so neither is a param
  */
-exports.__metadata = {
+export const __metadata = {
     name: 'web.member.add',
     description: 'adds a USER to the caller\'s TENANT: creates the USER (when missing) and its MEMBER',
     triggers: {
@@ -57,7 +57,7 @@ async function findOrCreateUser(email, application$, $txn, deps) {
     });
 }
 
-exports.action = async function({ params={}, context={}, caller, deps }) {
+export async function action({ params={}, context={}, caller, deps }) {
     const { logger } = deps.resolve('logger');
     const { $txn } = context;
 

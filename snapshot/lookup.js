@@ -1,9 +1,9 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const user = require('../domain/user');
+import * as user from '../domain/user.js';
 
-exports.__metadata = {
+export const __metadata = {
     name: 'web.user.lookup',
     description: 'find user by id or userId',
     triggers: {
@@ -66,7 +66,7 @@ async function lookupByUserId(userId, application, deps) {
         logger.warn(`no user (userId=${userId}; type=${type}) found`);
 }
 
-exports.effect = async function({ params={}, context={}, deps }) {
+export async function effect({ params={}, context={}, deps }) {
     const { logger } = deps.resolve('logger');
 
     logger.info('executing effect (name="web.user.lookup")');
@@ -86,7 +86,7 @@ exports.effect = async function({ params={}, context={}, deps }) {
 /**
  * WIP: lookup by userId needs an APPLICATION in context, which api callers don't provide yet
  */
-exports.api = async function({ params={}, context={}, deps }) {
+export async function api({ params={}, context={}, deps }) {
     const { logger } = deps.resolve('logger');
 
     logger.info('executing api (name="web.user.lookup")');

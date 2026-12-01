@@ -1,7 +1,7 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const user = require('../../domain/user');
+import * as user from '../../domain/user.js';
 
 describe('user domain', function() {
 	describe('materialize', function() {

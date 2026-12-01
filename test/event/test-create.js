@@ -1,12 +1,12 @@
-const assert = require('assert');
+import assert from 'assert';
 
-const { default: State } = require('gell-state');
+import State from 'gell-state';
 
-const ecosystem = require('gell-namespace/domain/ecosystem');
-const application = require('gell-namespace/domain/application');
-const createApplication = require('gell-namespace/action/create');
+import ecosystem from 'gell-namespace/domain/ecosystem.js';
+import application from 'gell-namespace/domain/application.js';
+import createApplication from 'gell-namespace/action/create.js';
 
-const create = require('../../event/create');
+import * as create from '../../event/create.js';
 
 describe('web.user.create', function() {
 	let app, caller;

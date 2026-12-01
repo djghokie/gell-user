@@ -1,9 +1,9 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const { createInitiate } = require('gell-session/util/event');
+import { createInitiate } from 'gell-session/util/event.js';
 
-const member = require('../../domain/member');
+import * as member from '../../domain/member.js';
 
 /**
  * NOTE: parentId is the TENANT's id; userId is the USER's userId
@@ -49,4 +49,6 @@ async function validate({ session$, deps }) {
     assert(!existing$, `member already exists (userId=${userId}; tenantId=${parentId})`);
 }
 
-module.exports = createInitiate(__metadata, member, { activate: true, validate });
+export const { effect, action } = createInitiate(__metadata, member, { activate: true, validate });
+
+export { __metadata };

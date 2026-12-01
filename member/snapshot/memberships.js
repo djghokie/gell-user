@@ -1,12 +1,12 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const member = require('../../domain/member');
+import * as member from '../../domain/member.js';
 
 /**
  * NOTE: effect only for now; the TENANT picker (api) must use the signed in USER, not a userId param
  */
-exports.__metadata = {
+export const __metadata = {
     name: 'web.memberships',
     description: 'returns the active MEMBERs (one per TENANT) of a USER',
     triggers: {
@@ -32,7 +32,7 @@ async function fetchMemberships(userId, application, deps) {
     return store.drain('web.members.userId', { type, userId });
 }
 
-exports.effect = async function({ params={}, context={}, deps }) {
+export async function effect({ params={}, context={}, deps }) {
     const { logger } = deps.resolve('logger');
 
     logger.info('executing effect (name="web.memberships")');

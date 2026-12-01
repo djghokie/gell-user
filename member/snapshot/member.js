@@ -1,12 +1,12 @@
-const assert = require('assert');
-const _ = require('lodash');
+import assert from 'assert';
+import _ from 'lodash';
 
-const member = require('../../domain/member');
+import * as member from '../../domain/member.js';
 
 /**
  * NOTE: effect only; used during sign in to resolve the role for the selected TENANT
  */
-exports.__metadata = {
+export const __metadata = {
     name: 'web.member.lookup',
     description: 'finds the MEMBER for a USER in a TENANT',
     triggers: {
@@ -38,7 +38,7 @@ async function lookupMember(tenantId, userId, application, deps) {
         logger.warn(`no member (tenantId=${tenantId}; userId=${userId}; type=${type}) found`);
 }
 
-exports.effect = async function({ params={}, context={}, deps }) {
+export async function effect({ params={}, context={}, deps }) {
     const { logger } = deps.resolve('logger');
 
     logger.info('executing effect (name="web.member.lookup")');
