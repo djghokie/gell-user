@@ -3,7 +3,7 @@ const _ = require('lodash');
 
 const { createInitiate } = require('gell-session/util/event');
 
-const member = require('../domain/member');
+const member = require('../../domain/member');
 
 /**
  * NOTE: parentId is the TENANT's id; userId is the USER's userId

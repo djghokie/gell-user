@@ -7,7 +7,7 @@ const application = require('gell-namespace/domain/application');
 const tenant = require('gell-namespace/domain/tenant');
 
 const user = require('../domain/user');
-const member = require('../member/domain/member');
+const member = require('../domain/member');
 
 const operations = require('gell-session/dynamodb/operations');
 const sessionQueries = require('gell-session/dynamodb/queries');

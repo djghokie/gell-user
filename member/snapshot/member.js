@@ -1,7 +1,7 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const member = require('../domain/member');
+const member = require('../../domain/member');
 
 /**
  * NOTE: effect only; used during sign in to resolve the role for the selected TENANT

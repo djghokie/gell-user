@@ -1,7 +1,7 @@
 const assert = require('assert');
 const _ = require('lodash');
 
-const member = require('../domain/member');
+const member = require('../../domain/member');
 
 exports.__metadata = {
     name: 'web.members',
