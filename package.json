@@ -1,6 +1,6 @@
 {
   "name": "gell-user",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "gell based approach to working with application users",
   "scripts": {
     "test": "mocha"
@@ -11,6 +11,11 @@
   ],
   "author": "Daniel Gay",
   "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/djghokie/gell-user.git"
+  },
+  "homepage": "https://github.com/djghokie/gell-user#readme",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
   },
