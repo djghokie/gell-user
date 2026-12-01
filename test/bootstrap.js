@@ -1,6 +1,13 @@
 const { default: DependencyContainer } = require('gell-dependency/container');
 const { compile } = require('gell-domain/type/compiler');
 const Store = require('gell-aws-dynamodb/mock/store');
+const { Types } = require('gell-registry/types');
+
+const application = require('gell-namespace/domain/application');
+const tenant = require('gell-namespace/domain/tenant');
+
+const user = require('../domain/user');
+const member = require('../member/domain/member');
 
 const operations = require('gell-session/dynamodb/operations');
 const sessionQueries = require('gell-session/dynamodb/queries');
@@ -15,7 +22,7 @@ function beforeAll() {
 
 	this.logger = logger;
 
-	this.deps = new DependencyContainer({
+	this.rootDeps = new DependencyContainer({
 		logger,
 		TYPES: compile(),
 	});
@@ -23,8 +30,20 @@ function beforeAll() {
 	this.event = params => ({ source: {}, context: {}, params, deps: this.deps });
 }
 
+function setupTypes(deps) {
+	const types = new Types();
+	types.register(tenant.TYPE, tenant.model);
+	types.register(application.TYPE, application.model);
+	types.register(user.TYPE, user.model);
+	types.register(member.TYPE, member.model, 'APPLICATION');
+
+	deps.define('types', types);
+}
+
 function setupContext() {
-	this.deps = this.deps.branch();
+	this.deps = this.rootDeps.branch();
+
+	setupTypes(this.deps);
 
 	const store = new Store('id', undefined, this.deps);
 	store.operations.registerModule(operations);
